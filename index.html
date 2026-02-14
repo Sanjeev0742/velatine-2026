@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's Day Flip Book</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Animated Greeting Style inside Login */
+    #login-greeting {
+      font-family: 'Brush Script MT', cursive;
+      color: #ff4d6d;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      min-height: 1.5em;
+    }
+    
+    .login-box {
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: white;
+      max-width: 350px;
+    }
+
+    /* Question Section Styles */
+    #question-section {
+      text-align: center;
+      padding: 50px 20px;
+      background: white;
+      border-radius: 20px;
+      margin: 20px auto;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .btn-choice {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yes-btn { background-color: #ff4d6d; color: white; }
+    
+    #no-btn {
+      background-color: #555;
+      color: white;
+      position: relative;
+    }
+
+    #final-message {
+      font-family: 'cursive';
+      font-size: 2rem;
+      color: #ff4d6d;
+      display: none;
+      animation: fadeIn 2s;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div id="heart-container"></div>
+  <audio id="new" loop>
+    <source src="./new/Neethanadi-MassTamilan.fm.mp3" type="audio/mpeg">
+  </audio>
+
+  <center id="login-container">
+    <div class="login-box">
+      <div id="login-greeting"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gmail_icon_%282020%29.svg/2560px-Gmail_icon_%282020%29.svg.png" alt="Gmail" width="50">
+      <h2>Sign in</h2>
+      <p>Use your Secret Name</p>
+      <input type="text" id="gmail-name" placeholder="Email or phone">
+      <input type="password" id="gmail-pass" placeholder="Enter password" style="margin-top: 10px;">
+      <div class="btn-group">
+        <button onclick="validateLogin()">Next</button>
+      </div>
+    </div>
+  </center>
+
+  <div id="wish-content" style="display: none;">
+    <center>
+      <div id="hedlinecontainer">
+        <div id="shine">𝓗𝓪𝓹𝓹𝔂 𝓥𝓪𝓵𝓮𝓷𝓽𝓲𝓷𝓮'𝓼 𝓓𝓪𝔂, 𝓶𝔂 𝓵𝓸𝓿𝓮!💞</div>
+      </div>
+    </center>
+
+    <div class="slider-container">
+      <div class="WIFE">
+        <img src="./new/IMG-20260116-WA0016.jpg" width="300px">
+        <img src="./new/InShot_20250905_195519081.jpg" width="300px">
+        <img src="./new/IMG-20260122-WA0021.jpg" width="300px">
+        <img src="./new/IMG_20250827_124357.jpg" width="300px">
+        <img src="./new/IMG_20251116_112435.jpg" width="300px">
+        <img src="./new/IMG_20250316_105455.jpg" width="300px">
+        <img src="./new/IMG_20250827_130544.jpg" width="300px">
+        <img src="./new/IMG_20251004_165747.jpg" width="300px">
+        <img src="./new/IMG_20250827_123044.jpg" width="300px">  
+      </div>
+      <button class="btn prev" onclick="moveSlide(-1)">&#10094;</button>
+      <button class="btn next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <div id="question-section">
+      <h2 id="question-text">Will you be my Valentine forever? 🌹</h2>
+      <div id="button-group">
+        <button id="yes-btn" class="btn-choice" onclick="sayYes()">Yes!</button>
+        <button id="no-btn" class="btn-choice" onmouseover="moveNo()">No</button>
+      </div>
+      <div id="final-message" >"என்றும் உன் நினைவில்...
+                              காதல் செய்வோம், காலம் கடப்போம்..." ❤️♾️</div>
+    </div>
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const loginText = "Hey Kundeh, I have a surprise for you... ❤️";
+
+    window.onload = function() {
+      let i = 0;
+      const element = document.getElementById("login-greeting");
+      function type() {
+        if (i < loginText.length) {
+          element.innerHTML += loginText.charAt(i);
+          i++;
+          setTimeout(type, 100);
+        }
+      }
+      type();
+    };
+
+    function validateLogin() {
+      const userValue = document.getElementById('gmail-name').value.toLowerCase().trim();
+      const passValue = document.getElementById('gmail-pass').value.trim();
+      if (userValue === "kundeh" && passValue === "love") {
+        document.getElementById('login-container').style.display = 'none';
+        document.getElementById('wish-content').style.display = 'block';
+        const music = document.getElementById('new');
+        music.volume = 0.5;
+        music.play();
+        setInterval(createHeart, 300);
+      } else {
+        alert("Incorrect Name or Password! ❤️");
+      }
+    }
+
+    function moveSlide(direction) {
+      const slider = document.querySelector('.WIFE');
+      const totalImages = document.querySelectorAll('.WIFE img').length;
+      currentIndex += direction;
+      if (currentIndex >= totalImages) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = totalImages - 1;
+      slider.style.transform = `translateX(${-currentIndex * 100}%)`;
+    }
+
+    function createHeart() {
+      const container = document.getElementById('heart-container');
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // NEW FUNCTIONS FOR THE QUESTION
+    function moveNo() {
+      const noBtn = document.getElementById('no-btn');
+      // Calculate random position
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    function sayYes() {
+      document.getElementById('question-text').style.display = 'none';
+      document.getElementById('button-group').style.display = 'none';
+      document.getElementById('final-message').style.display = 'block';
+      
+      // Bonus: Explosion of hearts!
+      for(let i=0; i<50; i++) {
+        setTimeout(createHeart, i * 50);
+      }
+    }
+  </script>
+</body>
+</html>
